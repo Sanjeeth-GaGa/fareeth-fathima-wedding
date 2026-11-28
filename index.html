@@ -117,6 +117,9 @@
 </head>
 <body class="bg-warmCream text-charcoal font-sans antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
 
+  <!-- Background Wedding Song (starts at 2:04 = 124 seconds) -->
+  <audio id="wedding-song" src="song.mp3#t=124" preload="metadata" loop></audio>
+
   <!-- Container for falling rose petals and paw confetti -->
   <div id="confetti-layer" aria-hidden="true"></div>
 
@@ -128,7 +131,6 @@
       title="Shower Rose Petals & Paw Prints"
       class="flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-white/95 text-terracotta shadow-lg border border-terracotta/20 hover:bg-terracotta hover:text-white transition-all duration-300 text-sm font-medium active:scale-95"
     >
-      <!-- Paw SVG Icon -->
       <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
         <path d="M12 10c-2.2 0-4.5 1.8-4.5 4.2 0 1.8 1.3 3.3 3 3.3.6 0 1-.2 1.5-.2s.9.2 1.5.2c1.7 0 3-1.5 3-3.3 0-2.4-2.3-4.2-4.5-4.2zm-5.8-.5c1.1 0 2-1.1 2-2.5S7.3 4.5 6.2 4.5s-2 1.1-2 2.5.9 2.5 2 2.5zm3.6-2c1.1 0 2-1.2 2-2.7S10.9 2 9.8 2s-2 1.3-2 2.8.9 2.7 2 2.7zm4.4 0c1.1 0 2-1.2 2-2.7S15.3 2 14.2 2s-2 1.3-2 2.8.9 2.7 2 2.7zm3.6 2c1.1 0 2-1.1 2-2.5s-.9-2.5-2-2.5-2 1.1-2 2.5.9 2.5 2 2.5z"/>
       </svg>
@@ -138,7 +140,7 @@
     <button
       id="music-toggle-btn"
       type="button"
-      title="Toggle Gentle Wedding Chime Melody"
+      title="Toggle Wedding Song (Starts at 2:04)"
       class="flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-deepOcean text-white shadow-lg hover:bg-deepOcean/90 transition-all duration-300 text-sm font-medium active:scale-95"
     >
       <span id="music-icon-off" class="flex items-center gap-1.5">
@@ -169,14 +171,12 @@
       <!-- Top Left Hanging White & Green Floral Branch SVG -->
       <svg class="absolute top-0 left-0 w-36 sm:w-52 h-auto pointer-events-none opacity-95" viewBox="0 0 200 140" fill="none">
         <path d="M-10 15 Q 60 20 130 65 M 20 5 Q 70 40 95 95 M 55 10 Q 110 15 165 35" stroke="#2D5A36" stroke-width="3" stroke-linecap="round"/>
-        <!-- Leaves -->
         <ellipse cx="45" cy="22" rx="10" ry="5" transform="rotate(25 45 22)" fill="#3B7A47"/>
         <ellipse cx="75" cy="36" rx="11" ry="5" transform="rotate(35 75 36)" fill="#2F663A"/>
         <ellipse cx="105" cy="52" rx="10" ry="5" transform="rotate(20 105 52)" fill="#488F56"/>
         <ellipse cx="62" cy="60" rx="10" ry="5" transform="rotate(65 62 60)" fill="#3B7A47"/>
         <ellipse cx="86" cy="80" rx="9" ry="4.5" transform="rotate(55 86 80)" fill="#2F663A"/>
         <ellipse cx="120" cy="22" rx="10" ry="4.5" transform="rotate(10 120 22)" fill="#3B7A47"/>
-        <!-- White & Soft Gold Blossoms -->
         <g transform="translate(32, 32)">
           <circle cx="0" cy="-6" r="5" fill="#FFFDF9"/><circle cx="6" cy="-1" r="5" fill="#FFFDF9"/>
           <circle cx="4" cy="6" r="5" fill="#FFFDF9"/><circle cx="-4" cy="6" r="5" fill="#FFFDF9"/>
@@ -243,7 +243,6 @@
           <h2 class="font-script text-5xl sm:text-6xl text-charcoal drop-shadow-sm leading-none">
             Wedding
           </h2>
-          <!-- Playful Paw Print Accent next to Wedding -->
           <svg class="w-6 h-6 text-charcoal/75 fill-current inline-block -mt-8 ml-1 rotate-12" viewBox="0 0 24 24">
             <path d="M12 10c-2.2 0-4.5 1.8-4.5 4.2 0 1.8 1.3 3.3 3 3.3.6 0 1-.2 1.5-.2s.9.2 1.5.2c1.7 0 3-1.5 3-3.3 0-2.4-2.3-4.2-4.5-4.2zm-5.8-.5c1.1 0 2-1.1 2-2.5S7.3 4.5 6.2 4.5s-2 1.1-2 2.5.9 2.5 2 2.5zm3.6-2c1.1 0 2-1.2 2-2.7S10.9 2 9.8 2s-2 1.3-2 2.8.9 2.7 2 2.7zm4.4 0c1.1 0 2-1.2 2-2.7S15.3 2 14.2 2s-2 1.3-2 2.8.9 2.7 2 2.7zm3.6 2c1.1 0 2-1.1 2-2.5s-.9-2.5-2-2.5-2 1.1-2 2.5.9 2.5 2 2.5z"/>
           </svg>
@@ -311,7 +310,6 @@
           <!-- Column 3: Celebration Note -->
           <div class="px-3 py-1 flex flex-col items-center">
             <div class="w-8 h-8 rounded-full bg-terracotta/10 text-terracotta flex items-center justify-center mb-1.5">
-              <!-- Vintage Car Outline Icon -->
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l1.5-4.5A2 2 0 018.4 7h7.2a2 2 0 011.9 1.5L19 13m-14 0h14m-14 0v4a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-4M7.5 13.5h.01M16.5 13.5h.01"/>
               </svg>
@@ -345,7 +343,6 @@
       <div class="relative z-10 max-w-3xl mx-auto mt-2 rounded-2xl overflow-hidden shadow-inner border border-white/60">
         <svg viewBox="0 0 800 420" class="w-full h-auto block" role="img" aria-label="Illustrated cat couple in tuxedo and floral veil driving a vintage red convertible car with Just Married license plate and trailing tin cans along a sunny coastal road">
           <defs>
-            <!-- Sky & Ocean Gradients -->
             <linearGradient id="sceneSky" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#89C4F4"/>
               <stop offset="100%" stop-color="#E4F1FE"/>
@@ -373,23 +370,18 @@
             </linearGradient>
           </defs>
 
-          <!-- Background Sky -->
           <rect width="800" height="260" fill="url(#sceneSky)"/>
 
-          <!-- Soft Fluffy Clouds -->
           <g class="animate-cloud" opacity="0.88">
             <path d="M90 85 Q105 60 135 68 Q155 45 188 62 Q215 62 222 85 Z" fill="#FFFFFF"/>
             <path d="M540 70 Q560 42 595 52 Q625 32 658 55 Q685 58 690 78 Z" fill="#FFFFFF"/>
           </g>
 
-          <!-- Distant Coastal Mountains -->
           <path d="M0 215 L95 125 L175 168 L260 110 L355 185 L430 155 L520 215 Z" fill="#4A7C6F"/>
           <path d="M95 125 L135 160 L110 185 L65 170 Z" fill="#3B665B" opacity="0.6"/>
           <path d="M260 110 L310 165 L270 190 L225 160 Z" fill="#3B665B" opacity="0.5"/>
 
-          <!-- Deep Mediterranean Sea -->
           <rect x="440" y="195" width="360" height="85" fill="url(#oceanGrad)"/>
-          <!-- Ocean Sun Sparkles -->
           <g class="animate-wave" stroke="#A9DFBF" stroke-width="2" stroke-linecap="round">
             <line x1="510" y1="212" x2="555" y2="212"/>
             <line x1="620" y1="224" x2="680" y2="224"/>
@@ -397,7 +389,6 @@
             <line x1="690" y1="252" x2="745" y2="252"/>
           </g>
 
-          <!-- Distant Cliffside Mediterranean Village -->
           <g transform="translate(565, 175)">
             <rect x="0" y="14" width="18" height="14" fill="#FDF2E9"/>
             <polygon points="-2,14 9,7 20,14" fill="#C0392B"/>
@@ -409,12 +400,9 @@
             <polygon points="64,12 74,5 84,12" fill="#E67E22"/>
           </g>
 
-          <!-- Sunlit Asphalt & Sandy Edge Road -->
           <polygon points="0,255 800,265 800,420 0,420" fill="url(#roadGrad)"/>
-          <!-- Warm sunlit sand shoulder at bottom -->
           <path d="M0 375 Q400 365 800 380 L800 420 L0 420 Z" fill="#C9B496"/>
 
-          <!-- Stone Coastal Retaining Wall on Right & Left -->
           <rect x="520" y="252" width="280" height="24" rx="3" fill="#B5A48B" stroke="#7E6E58" stroke-width="1.5"/>
           <line x1="520" y1="264" x2="800" y2="264" stroke="#7E6E58" stroke-width="1.2"/>
           <line x1="560" y1="252" x2="560" y2="276" stroke="#7E6E58" stroke-width="1.2"/>
@@ -422,15 +410,12 @@
           <line x1="670" y1="252" x2="670" y2="276" stroke="#7E6E58" stroke-width="1.2"/>
           <line x1="730" y1="252" x2="730" y2="276" stroke="#7E6E58" stroke-width="1.2"/>
 
-          <!-- Left Stone Wall & Lush Bougainvillea / Wildflower Bush -->
           <path d="M0 240 L210 258 L210 295 L0 295 Z" fill="#A6957C"/>
           <g>
-            <!-- Greenery -->
             <circle cx="35" cy="220" r="45" fill="#2E6F40"/>
             <circle cx="85" cy="235" r="42" fill="#3B8751"/>
             <circle cx="135" cy="252" r="35" fill="#2E6F40"/>
             <circle cx="175" cy="268" r="28" fill="#46995E"/>
-            <!-- Pink & White Bougainvillea Blossoms -->
             <circle cx="28" cy="205" r="7" fill="#E84393"/>
             <circle cx="52" cy="218" r="8" fill="#FD79A8"/>
             <circle cx="78" cy="222" r="7" fill="#FFFDF9"/>
@@ -440,30 +425,22 @@
             <circle cx="42" cy="245" r="7" fill="#FFFDF9"/>
           </g>
 
-          <!-- ===============================================================
-               WOODEN SIGNPOST: "Better Together" + Heart & Paw Sign
-          ================================================================ -->
+          <!-- Wooden Signpost -->
           <g transform="translate(82, 118)">
-            <!-- Wooden Post -->
             <rect x="44" y="12" width="12" height="148" rx="3" fill="#6E472B" stroke="#4A2E1B" stroke-width="1.5"/>
-            <!-- Top Sign Plank: Better Together -->
             <g transform="rotate(-3 50 38)">
               <polygon points="0,20 96,20 108,38 96,56 0,56" fill="#7D5233" stroke="#4A2E1B" stroke-width="1.5"/>
               <text x="48" y="36" text-anchor="middle" fill="#FFF8EE" font-family="Caveat, cursive" font-size="16" font-weight="bold">Better</text>
               <text x="48" y="50" text-anchor="middle" fill="#FFF8EE" font-family="Caveat, cursive" font-size="16" font-weight="bold">Together</text>
-              <!-- Tiny Paw on Sign -->
               <circle cx="86" cy="43" r="2.2" fill="#FFF8EE"/>
               <circle cx="83" cy="39" r="1.2" fill="#FFF8EE"/>
               <circle cx="86" cy="38" r="1.2" fill="#FFF8EE"/>
               <circle cx="89" cy="39" r="1.2" fill="#FFF8EE"/>
             </g>
-            <!-- Lower Sign Plank: Heart - Paw -->
             <g transform="rotate(2 50 78)">
               <polygon points="8,65 92,65 104,79 92,93 8,93" fill="#6E472B" stroke="#4A2E1B" stroke-width="1.5"/>
-              <!-- Heart -->
               <path d="M36 75 c-2-2.5-6-2.5-8 0 c-2 2.5 0 5.5 8 10 c8-4.5 10-7.5 8-10 c-2-2.5-6-2.5-8 0z" fill="#FFF8EE"/>
               <line x1="48" y1="79" x2="56" y2="79" stroke="#FFF8EE" stroke-width="2" stroke-linecap="round"/>
-              <!-- Paw -->
               <circle cx="68" cy="81" r="3" fill="#FFF8EE"/>
               <circle cx="64" cy="76" r="1.5" fill="#FFF8EE"/>
               <circle cx="68" cy="75" r="1.5" fill="#FFF8EE"/>
@@ -471,45 +448,30 @@
             </g>
           </g>
 
-          <!-- ===============================================================
-               CUTE CAT COUPLE & VINTAGE RED CONVERTIBLE CAR
-          ================================================================ -->
+          <!-- Cat Couple & Vintage Red Convertible -->
           <g class="animate-car-bounce">
-            <!-- Ground Shadow under Car -->
             <ellipse cx="405" cy="346" rx="195" ry="20" fill="#1E272E" opacity="0.45"/>
 
-            <!-- Rear Tires -->
             <rect x="232" y="294" width="44" height="52" rx="10" fill="#1E272E"/>
             <rect x="238" y="300" width="12" height="40" rx="4" fill="#3D4852"/>
             <rect x="534" y="294" width="44" height="52" rx="10" fill="#1E272E"/>
             <rect x="560" y="300" width="12" height="40" rx="4" fill="#3D4852"/>
 
-            <!-- GROOM CAT (Left - Tabby Cat in Sharp Black Tuxedo) -->
             <g transform="translate(318, 165)">
-              <!-- Ears -->
               <polygon points="10,28 16,2 32,20" fill="#8C6239" stroke="#5C3D21" stroke-width="1.5"/>
               <polygon points="52,20 68,2 74,28" fill="#8C6239" stroke="#5C3D21" stroke-width="1.5"/>
-              <!-- Fluffy Head (Back-three-quarter view) -->
               <ellipse cx="42" cy="36" rx="33" ry="28" fill="#9E7247"/>
-              <!-- Tabby Stripes on Back of Head -->
               <path d="M32 14 Q42 20 52 14 M28 24 Q42 30 56 24 M34 34 Q42 38 50 34" stroke="#5C3D21" stroke-width="3" stroke-linecap="round" fill="none"/>
-              <!-- Cheek Fluff -->
               <path d="M10 38 L4 44 L13 48" fill="#C69C6D"/>
               <path d="M74 38 L80 44 L71 48" fill="#C69C6D"/>
-              <!-- Tuxedo Shoulders -->
               <path d="M2 88 Q6 58 42 58 Q78 58 82 88 Z" fill="#1C2226"/>
-              <!-- White Collar Accent -->
               <path d="M26 58 Q42 66 58 58" stroke="#FFFFFF" stroke-width="3" fill="none"/>
             </g>
 
-            <!-- BRIDE CAT (Right - Creamy White Cat with Floral Crown & Flowing Veil) -->
             <g transform="translate(408, 165)">
-              <!-- Ears -->
               <polygon points="10,28 16,2 32,20" fill="#F5EBE0" stroke="#D5BDAF" stroke-width="1.5"/>
               <polygon points="52,20 68,2 74,28" fill="#F5EBE0" stroke="#D5BDAF" stroke-width="1.5"/>
-              <!-- Head -->
               <ellipse cx="42" cy="36" rx="32" ry="27" fill="#FAF3EB"/>
-              <!-- Floral Crown -->
               <g transform="translate(18, 15)">
                 <circle cx="8" cy="4" r="5" fill="#FFFFFF" stroke="#E0C9A6" stroke-width="1"/>
                 <circle cx="8" cy="4" r="2" fill="#F4C44E"/>
@@ -520,33 +482,26 @@
                 <ellipse cx="16" cy="5" rx="4" ry="2" fill="#529463"/>
                 <ellipse cx="32" cy="5" rx="4" ry="2" fill="#529463"/>
               </g>
-              <!-- Sheer Flowing Bridal Veil -->
               <path d="M14 24 Q-4 58 -2 92 Q42 98 86 92 Q88 58 70 24 Q42 32 14 24 Z" fill="#FFFFFF" fill-opacity="0.82" stroke="#E8DFD5" stroke-width="1.2"/>
               <path d="M24 30 Q18 62 16 90 M42 32 L42 92 M60 30 Q66 62 68 90" stroke="#E5DCD2" stroke-width="1" fill="none"/>
             </g>
 
-            <!-- Convertible Interior Rim & Windshield Frame -->
             <path d="M275 245 Q405 232 535 245 L545 256 L265 256 Z" fill="#3E2723"/>
             <path d="M295 235 Q405 224 515 235" stroke="url(#chromeGrad)" stroke-width="4" fill="none"/>
 
-            <!-- Vintage Red Convertible Rear Body -->
             <path d="M235 280 Q242 246 285 246 L525 246 Q568 246 575 280 L578 318 Q575 330 555 330 L255 330 Q235 330 232 318 Z" fill="url(#carBodyGrad)" stroke="#64180C" stroke-width="1.5"/>
 
-            <!-- Trunk Lid Contour -->
             <path d="M312 252 L498 252 L508 308 L302 308 Z" fill="none" stroke="#7D1F10" stroke-width="2"/>
-            <!-- Vintage Wing Emblem -->
             <g transform="translate(405, 260)">
               <polygon points="-24,0 -6,-3 6,-3 24,0 6,3 -6,3" fill="url(#chromeGrad)"/>
               <circle cx="0" cy="0" r="5" fill="#1E4E79" stroke="#FFFFFF" stroke-width="1.5"/>
             </g>
 
-            <!-- Tail Lights -->
             <rect x="252" y="268" width="16" height="36" rx="8" fill="#E74C3C" stroke="url(#chromeGrad)" stroke-width="3"/>
             <rect x="256" y="273" width="8" height="12" rx="4" fill="#F39C12"/>
             <rect x="542" y="268" width="16" height="36" rx="8" fill="#E74C3C" stroke="url(#chromeGrad)" stroke-width="3"/>
             <rect x="546" y="273" width="8" height="12" rx="4" fill="#F39C12"/>
 
-            <!-- Floral Bouquet on Left Trunk Corner -->
             <g transform="translate(295, 255)">
               <ellipse cx="0" cy="0" rx="28" ry="14" transform="rotate(-18)" fill="#2E6F40"/>
               <circle cx="-12" cy="-4" r="6" fill="#FFFFFF"/><circle cx="-12" cy="-4" r="2.2" fill="#F4C44E"/>
@@ -555,32 +510,25 @@
               <circle cx="-3" cy="5" r="5.5" fill="#FFFFFF"/><circle cx="-3" cy="5" r="2" fill="#F4C44E"/>
             </g>
 
-            <!-- "Just Married" License Plate with Paw Prints -->
             <g transform="translate(342, 272)">
               <rect x="0" y="0" width="126" height="44" rx="6" fill="#FDFBF7" stroke="#95A5A6" stroke-width="2"/>
               <text x="63" y="18" text-anchor="middle" fill="#2D3436" font-family="Playfair Display, serif" font-style="italic" font-weight="bold" font-size="14">Just</text>
               <text x="63" y="34" text-anchor="middle" fill="#2D3436" font-family="Playfair Display, serif" font-style="italic" font-weight="bold" font-size="14">Married</text>
-              <!-- Left Paw on Plate -->
               <g transform="translate(18, 22) scale(0.75)" fill="#2D3436">
                 <circle cx="0" cy="3" r="4"/>
                 <circle cx="-4" cy="-3" r="2"/><circle cx="0" cy="-4.5" r="2"/><circle cx="4" cy="-3" r="2"/>
               </g>
-              <!-- Right Paw on Plate -->
               <g transform="translate(108, 22) scale(0.75)" fill="#2D3436">
                 <circle cx="0" cy="3" r="4"/>
                 <circle cx="-4" cy="-3" r="2"/><circle cx="0" cy="-4.5" r="2"/><circle cx="4" cy="-3" r="2"/>
               </g>
-              <!-- Bottom Tiny Heart -->
               <path d="M63 38 c-1.5-2-4.5-2-6 0 c-1.5 2 0 4 6 7 c6-3 7.5-5 6-7 c-1.5-2-4.5-2-6 0z" fill="#2D3436" transform="scale(0.6) translate(42, 24)"/>
             </g>
 
-            <!-- Chrome Rear Bumper & Overriders -->
             <rect x="222" y="314" width="366" height="12" rx="6" fill="url(#chromeGrad)" stroke="#7F8C8D" stroke-width="1"/>
             <rect x="315" y="306" width="12" height="26" rx="5" fill="url(#chromeGrad)" stroke="#7F8C8D" stroke-width="1"/>
             <rect x="483" y="306" width="12" height="26" rx="5" fill="url(#chromeGrad)" stroke="#7F8C8D" stroke-width="1"/>
 
-            <!-- Trailing Clinking Tin Cans with Paw Prints -->
-            <!-- Can 1 -->
             <g class="animate-can-1" transform="translate(335, 324)">
               <line x1="0" y1="0" x2="-28" y2="38" stroke="#ECF0F1" stroke-width="2"/>
               <g transform="translate(-32, 46) rotate(12)">
@@ -592,7 +540,6 @@
                 <circle cx="3.5" cy="-3" r="1.5" fill="#2D3436"/>
               </g>
             </g>
-            <!-- Can 2 -->
             <g class="animate-can-2" transform="translate(375, 324)">
               <line x1="0" y1="0" x2="-12" y2="42" stroke="#ECF0F1" stroke-width="2"/>
               <g transform="translate(-14, 50) rotate(-6)">
@@ -604,7 +551,6 @@
                 <circle cx="3.5" cy="-3" r="1.5" fill="#2D3436"/>
               </g>
             </g>
-            <!-- Can 3 -->
             <g class="animate-can-3" transform="translate(435, 324)">
               <line x1="0" y1="0" x2="12" y2="42" stroke="#ECF0F1" stroke-width="2"/>
               <g transform="translate(14, 50) rotate(8)">
@@ -616,7 +562,6 @@
                 <circle cx="3.5" cy="-3" r="1.5" fill="#2D3436"/>
               </g>
             </g>
-            <!-- Can 4 -->
             <g class="animate-can-4" transform="translate(475, 324)">
               <line x1="0" y1="0" x2="32" y2="38" stroke="#ECF0F1" stroke-width="2"/>
               <g transform="translate(36, 46) rotate(-14)">
@@ -654,7 +599,6 @@
           Counting Down To The Nikah
         </p>
 
-        <!-- Countdown Timer Grid -->
         <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto mb-7">
           <div class="bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-sandGold/60">
             <span id="cd-days" class="block text-2xl sm:text-4xl font-extrabold text-terracotta">--</span>
@@ -674,7 +618,6 @@
           </div>
         </div>
 
-        <!-- Action Buttons: Open in Google Maps & Save to Calendar (.ics) -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
           <a
             href="https://www.google.com/maps/search/?api=1&query=Okkalikar+Marriage+Hall,+Kannan+Kovil+Street,+Cumbum+625516"
@@ -729,7 +672,6 @@
           "May Allah bless you both, shower His blessings upon you, and unite you in goodness."
         </p>
 
-        <!-- Paw & Heart Motto -->
         <div class="flex items-center justify-center gap-3 text-charcoal/85">
           <span class="text-terracotta text-sm">&#10084;</span>
           <span class="font-hand text-xl sm:text-2xl font-bold">Two souls &bull; One road &bull; forever</span>
@@ -744,7 +686,7 @@
   </main>
 
   <!-- =====================================================================
-       JAVASCRIPT: Countdown, Confetti, ICS Calendar, Web Audio
+       JAVASCRIPT: Countdown, Confetti, ICS Calendar, Timestamped MP3 Audio
   ====================================================================== -->
   <script>
     (function () {
@@ -763,8 +705,7 @@
 
         if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
 
-        const now = Date.now();
-        const diff = targetTimestamp - now;
+        const diff = targetTimestamp - Date.now();
 
         if (diff <= 0) {
           daysEl.textContent = '00';
@@ -837,7 +778,6 @@
         petalBurstBtn.addEventListener('click', () => triggerShower(24));
       }
 
-      // Gentle welcoming shower on initial load
       setTimeout(() => triggerShower(12), 600);
 
       /* -------------------------------------------------------------------
@@ -908,74 +848,65 @@
       }
 
       /* -------------------------------------------------------------------
-         5. WEB AUDIO API SOFT AMBIENT WEDDING CHIME MELODY
+         5. TIMESTAMPED MP3 AUDIO (STARTS AT 2:04 = 124 SECONDS)
       -------------------------------------------------------------------- */
+      const weddingSong = document.getElementById('wedding-song');
       const musicToggleBtn = document.getElementById('music-toggle-btn');
       const musicIconOff = document.getElementById('music-icon-off');
       const musicIconOn = document.getElementById('music-icon-on');
+      const START_SECONDS = 124; // 2:04
 
-      let audioCtx = null;
-      let melodyInterval = null;
-      let isPlaying = false;
-
-      // Gentle pentatonic wedding bell notes (Hz)
-      const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 783.99, 659.25, 587.33];
-      let noteStep = 0;
-
-      function playChimeNote(freq) {
-        if (!audioCtx) return;
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
-
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        osc.start(now);
-        osc.stop(now + 1.65);
-      }
-
-      function toggleMelody() {
-        if (!isPlaying) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) return;
-          if (!audioCtx) {
-            audioCtx = new AudioContextClass();
-          }
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
-          }
-
-          isPlaying = true;
+      function setUiPlaying(playing) {
+        if (!musicIconOff || !musicIconOn) return;
+        if (playing) {
           musicIconOff.classList.add('hidden');
           musicIconOn.classList.remove('hidden');
           musicIconOn.classList.add('flex');
-
-          playChimeNote(notes[noteStep % notes.length]);
-          noteStep++;
-          melodyInterval = setInterval(() => {
-            playChimeNote(notes[noteStep % notes.length]);
-            noteStep++;
-          }, 950);
         } else {
-          isPlaying = false;
-          clearInterval(melodyInterval);
-          melodyInterval = null;
           musicIconOn.classList.add('hidden');
           musicIconOn.classList.remove('flex');
           musicIconOff.classList.remove('hidden');
         }
       }
 
-      if (musicToggleBtn) {
-        musicToggleBtn.addEventListener('click', toggleMelody);
+      function seekToTimestamp() {
+        if (!weddingSong) return;
+        const maxSeek = Number.isFinite(weddingSong.duration) && weddingSong.duration > 0
+          ? Math.min(START_SECONDS, Math.max(0, weddingSong.duration - 1))
+          : START_SECONDS;
+        weddingSong.currentTime = maxSeek;
+      }
+
+      if (weddingSong) {
+        weddingSong.addEventListener('loadedmetadata', () => {
+          if (weddingSong.currentTime < START_SECONDS) {
+            seekToTimestamp();
+          }
+        });
+
+        weddingSong.addEventListener('pause', () => {
+          setUiPlaying(false);
+        });
+
+        weddingSong.addEventListener('play', () => {
+          setUiPlaying(true);
+        });
+      }
+
+      if (musicToggleBtn && weddingSong) {
+        musicToggleBtn.addEventListener('click', () => {
+          if (weddingSong.paused) {
+            if (weddingSong.currentTime < START_SECONDS) {
+              seekToTimestamp();
+            }
+            weddingSong.play().catch((err) => {
+              console.error('Audio playback failed:', err);
+              setUiPlaying(false);
+            });
+          } else {
+            weddingSong.pause();
+          }
+        });
       }
     })();
   </script>
