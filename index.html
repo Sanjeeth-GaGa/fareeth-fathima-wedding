@@ -6,10 +6,10 @@
   <title>Wedding of Fareeth & Fathima | 18 Jan 2027</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts for whimsical brush script, elegant serif, and clean UI -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:ital,wght@0,400;0,700;1,400&family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:ital,wght@0,400;0,700;1,400&family=Caveat:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -19,6 +19,8 @@
             script: ['"Alex Brush"', 'cursive'],
             hand: ['"Caveat"', 'cursive'],
             serif: ['"Playfair Display"', 'serif'],
+            crest: ['"Cinzel Decorative"', 'serif'],
+            elegant: ['"Cormorant Garamond"', 'serif'],
             arabic: ['"Amiri"', 'serif'],
             sans: ['"Inter"', 'sans-serif'],
           },
@@ -38,7 +40,296 @@
   </script>
 
   <style>
-    /* Custom animations for whimsical coastal road trip feel */
+    /* =====================================================================
+       MUSLIM ROYAL EMERALD & GOLD ENVELOPE + GOLDEN LIGHT-BURST OPENING
+    ====================================================================== */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #160F0D;
+      overflow: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s ease;
+    }
+
+    #envelope-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Warm Golden Light Burst Behind Envelope & Seams */
+    .golden-aura {
+      position: fixed;
+      inset: 0;
+      z-index: 1001;
+      pointer-events: none;
+      opacity: 0.24;
+      transform: scale(0.85);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 223, 195, 0.8) 0%, rgba(194, 125, 92, 0.28) 30%, rgba(125, 73, 54, 0.08) 58%, transparent 76%);
+      transition: opacity 0.75s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #envelope-overlay.is-opening .golden-aura {
+      opacity: 0.72;
+      transform: scale(1.45);
+    }
+
+    .golden-rays {
+      position: fixed;
+      width: 240vmax;
+      height: 240vmax;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+      z-index: 1002;
+      pointer-events: none;
+      opacity: 0;
+      background: repeating-conic-gradient(
+        from -2.5deg,
+        rgba(255, 219, 178, 0.18) 0deg 3deg,
+        transparent 3deg 18deg
+      );
+      -webkit-mask-image: radial-gradient(circle, #000 10%, transparent 60%);
+      mask-image: radial-gradient(circle, #000 10%, transparent 60%);
+      transition: opacity 0.65s ease, transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #envelope-overlay.is-opening .golden-rays {
+      opacity: 0.28;
+      transform: translate(-50%, -50%) scale(0.72) rotate(8deg);
+    }
+
+    /* Diagonal & Center Glowing Light Seams */
+    .seam-beam {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 100vmax;
+      height: 100vmax;
+      transform: translate(-50%, -50%);
+      z-index: 1009;
+      pointer-events: none;
+      opacity: 0.62;
+      transition: opacity 0.5s ease, filter 0.5s ease;
+    }
+
+    .seam-beam::before,
+    .seam-beam::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 142vmax;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(247, 204, 174, 0.62), #F6D6B6, rgba(247, 204, 174, 0.62), transparent);
+      box-shadow: 0 0 9px 2px rgba(236, 177, 139, 0.36);
+    }
+
+    .seam-beam::before {
+      transform: translate(-50%, -50%) rotate(42deg);
+    }
+
+    .seam-beam::after {
+      transform: translate(-50%, -50%) rotate(-42deg);
+    }
+
+    #envelope-overlay.is-opening .seam-beam {
+      opacity: 0;
+      filter: blur(2px);
+    }
+
+    /* Left and right envelope folds */
+    .env-wing {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 50vw;
+      z-index: 1003;
+      background-color: #211411;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(173, 112, 82, 0.12), transparent 66%),
+        repeating-linear-gradient(45deg, rgba(233, 190, 155, 0.045) 0px, rgba(233, 190, 155, 0.045) 1px, transparent 1px, transparent 9px),
+        repeating-linear-gradient(-45deg, rgba(233, 190, 155, 0.035) 0px, rgba(233, 190, 155, 0.035) 1px, transparent 1px, transparent 9px);
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.76);
+      transition: transform 1.05s cubic-bezier(0.65, 0, 0.35, 1) 0.12s;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .env-wing svg {
+      opacity: 0.16;
+    }
+
+    .env-wing-left {
+      left: 0;
+      transform-origin: left center;
+      border-right: 1px solid rgba(237, 191, 157, 0.38);
+    }
+
+    .env-wing-right {
+      right: 0;
+      transform-origin: right center;
+      border-left: 1px solid rgba(237, 191, 157, 0.38);
+    }
+
+    #envelope-overlay.is-opening .env-wing-left {
+      transform: perspective(1400px) rotateY(-84deg) translateX(-18%);
+    }
+
+    #envelope-overlay.is-opening .env-wing-right {
+      transform: perspective(1400px) rotateY(84deg) translateX(18%);
+    }
+
+    .env-top-flap {
+      position: fixed;
+      inset: 0 0 auto;
+      height: 52vh;
+      z-index: 1007;
+      pointer-events: none;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: 50% 100%;
+      background-color: #241613;
+      background-image:
+        radial-gradient(circle at 50% 85%, rgba(190, 125, 91, 0.17), transparent 68%),
+        repeating-linear-gradient(45deg, rgba(239, 197, 163, 0.055) 0px, rgba(239, 197, 163, 0.055) 1px, transparent 1px, transparent 9px),
+        repeating-linear-gradient(-45deg, rgba(239, 197, 163, 0.04) 0px, rgba(239, 197, 163, 0.04) 1px, transparent 1px, transparent 9px);
+      box-shadow: inset 0 -18px 34px rgba(0, 0, 0, 0.38);
+      transition: transform 0.78s cubic-bezier(0.68, 0, 0.32, 1), opacity 0.55s ease 0.15s;
+      will-change: transform, opacity;
+    }
+
+    #envelope-overlay.is-opening .env-top-flap {
+      transform: perspective(900px) rotateX(-78deg) translateY(-12%);
+      opacity: 0.18;
+    }
+
+    /* Invitation header on the envelope */
+    .env-header {
+      position: fixed;
+      top: 6%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1008;
+      text-align: center;
+      width: 92%;
+      max-width: 460px;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.6s ease;
+    }
+
+    #envelope-overlay.is-opening .env-header {
+      opacity: 0;
+      transform: translate(-50%, -16px);
+    }
+
+    /* Center Interactive "SJ" Wax Stamp Button */
+    @keyframes sealPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 16px rgba(222, 169, 93, 0.32)) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.68));
+      }
+      50% {
+        filter: drop-shadow(0 0 24px rgba(255, 215, 148, 0.62)) drop-shadow(0 14px 26px rgba(0, 0, 0, 0.72));
+      }
+    }
+
+    #sj-stamp-button {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1010;
+      width: 64px;
+      height: 64px;
+      padding: 0;
+      border: none;
+      border-radius: 9999px;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+      animation: sealPulse 3s ease-in-out infinite;
+      transition: transform 0.24s cubic-bezier(0.2, 0.75, 0.25, 1), opacity 0.3s ease, filter 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      #sj-stamp-button {
+        width: 78px;
+        height: 78px;
+      }
+    }
+
+    #sj-stamp-button:hover {
+      transform: translate(-50%, -50%) scale(1.045);
+    }
+
+    #sj-stamp-button:active {
+      transform: translate(-50%, -50%) scale(0.94);
+    }
+
+    #envelope-overlay.is-stamp-pressed #sj-stamp-button {
+      animation: none;
+      transform: translate(-50%, -50%) scale(0.88) translateY(3px);
+      filter: brightness(1.12) drop-shadow(0 5px 12px rgba(0, 0, 0, 0.65));
+    }
+
+    #envelope-overlay.is-opening #sj-stamp-button {
+      animation: none;
+      transform: translate(-50%, -50%) scale(0.72) rotate(-12deg);
+      opacity: 0;
+      pointer-events: none;
+      filter: brightness(1.35) drop-shadow(0 0 18px rgba(255, 223, 157, 0.85));
+      transition: transform 0.52s cubic-bezier(0.2, 0.75, 0.25, 1), opacity 0.3s ease 0.12s, filter 0.3s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #sj-stamp-button {
+        animation: none;
+      }
+
+      #sj-stamp-button,
+      #envelope-overlay.is-stamp-pressed #sj-stamp-button,
+      #envelope-overlay.is-opening #sj-stamp-button {
+        transition-duration: 0.01ms;
+      }
+    }
+
+    .env-footer-hint {
+      position: fixed;
+      bottom: 7%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1005;
+      text-align: center;
+      width: 92%;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    #envelope-overlay.is-opening .env-footer-hint {
+      opacity: 0;
+    }
+
+    @keyframes lanternSwing {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    .lantern-swing {
+      transform-origin: top center;
+      animation: lanternSwing 4.2s ease-in-out infinite;
+    }
+
+    /* =====================================================================
+       COASTAL INVITATION ANIMATIONS
+    ====================================================================== */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-6px) rotate(1.5deg); }
@@ -65,16 +356,10 @@
       50% { opacity: 0.9; transform: translateX(8px); }
     }
     @keyframes petalFall {
-      0% {
-        transform: translateY(-10vh) translateX(0) rotate(0deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
       15% { opacity: 0.9; }
       85% { opacity: 0.85; }
-      100% {
-        transform: translateY(105vh) translateX(45px) rotate(360deg);
-        opacity: 0;
-      }
+      100% { transform: translateY(105vh) translateX(45px) rotate(360deg); opacity: 0; }
     }
 
     .animate-float-slow { animation: floatSlow 5s ease-in-out infinite; }
@@ -94,7 +379,6 @@
       animation: petalFall linear forwards;
     }
 
-    /* Sunlit coastal backdrop gradient matching the physical invitation */
     .coastal-hero-bg {
       background: linear-gradient(
         180deg,
@@ -118,50 +402,233 @@
 <body class="bg-warmCream text-charcoal font-sans antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
 
   <!-- Background Wedding Song (starts at 2:04 = 124 seconds) -->
-  <audio id="wedding-song" src="song.mp3#t=124" preload="metadata" loop></audio>
+  <audio id="wedding-song" src="song.mp3#t=124" preload="auto" loop></audio>
+
+  <!-- =====================================================================
+       MUSLIM ROYAL EMERALD & GOLD ENVELOPE WITH GOLDEN LIGHT-BURST OPEN
+  ====================================================================== -->
+  <div id="envelope-overlay" role="dialog" aria-label="Press SJ Wax Stamp to Open Wedding Invitation">
+    <!-- Radiant Golden Light Behind & Bursting Through Seam -->
+    <div class="golden-aura"></div>
+    <div class="golden-rays"></div>
+    <div class="seam-beam"></div>
+
+    <!-- Left Hinged Islamic Panel with Rub el Hizb Star, Arch & Filigree -->
+    <div class="env-wing env-wing-left">
+      <svg class="w-full h-full pointer-events-none" viewBox="0 0 250 500" preserveAspectRatio="none">
+        <!-- Double Gold Border -->
+        <rect x="12" y="12" width="226" height="476" rx="14" fill="none" stroke="#E2B254" stroke-width="1.3" opacity="0.6"/>
+        <rect x="18" y="18" width="214" height="464" rx="10" fill="none" stroke="#E2B254" stroke-width="0.7" opacity="0.35"/>
+
+        <!-- Top-Left Arabesque Corner & Crescent -->
+        <g transform="translate(22, 22)" stroke="#E6B85C" stroke-width="1.5" fill="none" opacity="0.88">
+          <path d="M0 82 Q0 0 82 0"/>
+          <path d="M12 62 Q12 12 62 12"/>
+          <path d="M24 44 Q24 24 44 24"/>
+          <circle cx="20" cy="20" r="3" fill="#E6B85C"/>
+          <!-- Crescent & Star Accent -->
+          <g transform="translate(46, 36)" stroke="#F5D38A" stroke-width="1.4">
+            <path d="M8 -7 A8 8 0 1 0 8 7 A6.2 6.2 0 1 1 8 -7 Z" fill="#E6B85C"/>
+            <polygon points="15,-4 16,-1 19,-1 16.5,1 17.5,4 15,2 12.5,4 13.5,1 11,-1 14,-1" fill="#F5D38A" stroke="none"/>
+          </g>
+        </g>
+
+        <!-- Hanging Islamic Lantern on Left -->
+        <g class="lantern-swing" transform="translate(88, 18)" stroke="#E6B85C" stroke-width="1.3" fill="none" opacity="0.82">
+          <line x1="0" y1="0" x2="0" y2="34"/>
+          <polygon points="-7,34 7,34 11,44 -11,44" fill="#18382C"/>
+          <rect x="-9" y="44" width="18" height="22" rx="4" fill="#234F3E"/>
+          <circle cx="0" cy="55" r="3.5" fill="#FFD678" stroke="none"/>
+          <polygon points="-10,66 10,66 0,76" fill="#E6B85C"/>
+        </g>
+
+        <!-- Mid-Left Rub el Hizb 8-Pointed Star -->
+        <g transform="translate(56, 250)" stroke="#E6B85C" stroke-width="1.2" fill="none" opacity="0.45">
+          <rect x="-18" y="-18" width="36" height="36"/>
+          <rect x="-18" y="-18" width="36" height="36" transform="rotate(45)"/>
+          <circle cx="0" cy="0" r="6"/>
+        </g>
+
+        <!-- Bottom-Left Arabesque Corner -->
+        <g transform="translate(22, 478) scale(1, -1)" stroke="#E6B85C" stroke-width="1.5" fill="none" opacity="0.88">
+          <path d="M0 82 Q0 0 82 0"/>
+          <path d="M12 62 Q12 12 62 12"/>
+          <path d="M24 44 Q24 24 44 24"/>
+          <circle cx="20" cy="20" r="3" fill="#E6B85C"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Right Hinged Islamic Panel with Rub el Hizb Star, Lantern & Filigree -->
+    <div class="env-wing env-wing-right">
+      <svg class="w-full h-full pointer-events-none" viewBox="0 0 250 500" preserveAspectRatio="none">
+        <!-- Double Gold Border -->
+        <rect x="12" y="12" width="226" height="476" rx="14" fill="none" stroke="#E2B254" stroke-width="1.3" opacity="0.6"/>
+        <rect x="18" y="18" width="214" height="464" rx="10" fill="none" stroke="#E2B254" stroke-width="0.7" opacity="0.35"/>
+
+        <!-- Top-Right Arabesque Corner -->
+        <g transform="translate(228, 22) scale(-1, 1)" stroke="#E6B85C" stroke-width="1.5" fill="none" opacity="0.88">
+          <path d="M0 82 Q0 0 82 0"/>
+          <path d="M12 62 Q12 12 62 12"/>
+          <path d="M24 44 Q24 24 44 24"/>
+          <circle cx="20" cy="20" r="3" fill="#E6B85C"/>
+        </g>
+
+        <!-- Hanging Islamic Lantern on Right -->
+        <g class="lantern-swing" transform="translate(162, 18)" stroke="#E6B85C" stroke-width="1.3" fill="none" opacity="0.82">
+          <line x1="0" y1="0" x2="0" y2="34"/>
+          <polygon points="-7,34 7,34 11,44 -11,44" fill="#18382C"/>
+          <rect x="-9" y="44" width="18" height="22" rx="4" fill="#234F3E"/>
+          <circle cx="0" cy="55" r="3.5" fill="#FFD678" stroke="none"/>
+          <polygon points="-10,66 10,66 0,76" fill="#E6B85C"/>
+        </g>
+
+        <!-- Mid-Right Rub el Hizb 8-Pointed Star -->
+        <g transform="translate(194, 250)" stroke="#E6B85C" stroke-width="1.2" fill="none" opacity="0.45">
+          <rect x="-18" y="-18" width="36" height="36"/>
+          <rect x="-18" y="-18" width="36" height="36" transform="rotate(45)"/>
+          <circle cx="0" cy="0" r="6"/>
+        </g>
+
+        <!-- Bottom-Right Arabesque Corner -->
+        <g transform="translate(228, 478) scale(-1, -1)" stroke="#E6B85C" stroke-width="1.5" fill="none" opacity="0.88">
+          <path d="M0 82 Q0 0 82 0"/>
+          <path d="M12 62 Q12 12 62 12"/>
+          <path d="M24 44 Q24 24 44 24"/>
+          <circle cx="20" cy="20" r="3" fill="#E6B85C"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="env-top-flap" aria-hidden="true"></div>
+
+    <!-- Top Bismillah & Nikah Banner on Envelope -->
+    <div class="env-header">
+      <p class="font-arabic text-2xl sm:text-3xl text-[#F7DC9C] drop-shadow">
+        بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
+      </p>
+      <p class="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-[#E6BE6A]/85 font-semibold mt-1">
+        Nikah &amp; Valima Invitation
+      </p>
+      <p class="font-script text-3xl sm:text-4xl text-[#FFF3D1] mt-1">
+        Fareeth &amp; Fathima
+      </p>
+    </div>
+
+    <!-- Center Wax Stamp Button ("SJ") -->
+    <button
+      id="sj-stamp-button"
+      type="button"
+      aria-label="Press SJ Wax Stamp to Open Invitation and Turn On Sound"
+    >
+      <svg viewBox="0 0 120 120" class="w-full h-full pointer-events-none">
+        <defs>
+          <radialGradient id="sjWaxGrad" cx="35%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#F4D6C1"/>
+            <stop offset="50%" stop-color="#DDAE96"/>
+            <stop offset="100%" stop-color="#A86459"/>
+          </radialGradient>
+          <radialGradient id="sjRecessGrad" cx="60%" cy="65%" r="70%">
+            <stop offset="0%" stop-color="#D49A84"/>
+            <stop offset="100%" stop-color="#92554D"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Melted Wax Outer Seal -->
+        <path d="M60,4 C74,3 86,10 97,18 C108,26 115,39 116,53 C117,67 113,81 104,93 C95,104 82,113 68,115 C54,117 39,114 27,106 C15,98 7,85 5,71 C3,57 7,42 16,30 C25,18 37,9 51,5 C54,4 57,4 60,4 Z" fill="url(#sjWaxGrad)" stroke="#F5D7C2" stroke-width="1.2"/>
+
+        <!-- Embossed Ring -->
+        <circle cx="60" cy="60" r="45" fill="url(#sjRecessGrad)" stroke="#FFF0E2" stroke-width="1.8" opacity="0.98"/>
+        <circle cx="60" cy="60" r="39.5" fill="none" stroke="#81483F" stroke-width="1.4" opacity="0.72"/>
+        <circle cx="60" cy="60" r="34" fill="none" stroke="#F4D7C4" stroke-width="0.8" opacity="0.72"/>
+
+        <!-- Tiny Crescent Above SJ -->
+        <path d="M63 22 A6.5 6.5 0 1 0 63 34 A5 5 0 1 1 63 22 Z" fill="#FFF2D1" opacity="0.9"/>
+        <path d="M60 37 L62 40 L60 43 L58 40 Z M60 77 L62 80 L60 83 L58 80 Z" fill="#F4D59A" opacity="0.78"/>
+
+        <!-- Monogram "SJ" -->
+        <text
+          x="60"
+          y="71"
+          text-anchor="middle"
+          font-family="'Alex Brush', cursive"
+          font-weight="600"
+          font-size="46"
+          letter-spacing="0.5"
+          fill="#FFF4D6"
+        >SJ</text>
+      </svg>
+    </button>
+
+    <!-- Bottom Prompt on Envelope -->
+    <div class="env-footer-hint">
+      <p class="text-xs uppercase tracking-[0.25em] text-[#F7DC9C] font-semibold">
+        Press <span class="text-white font-bold">SJ</span> Stamp To Open
+      </p>
+      <p class="text-[10px] tracking-widest uppercase text-[#E6BE6A]/75 mt-1">
+        Music starts at 2:04 on tap
+      </p>
+    </div>
+  </div>
 
   <!-- Container for falling rose petals and paw confetti -->
   <div id="confetti-layer" aria-hidden="true"></div>
 
-  <!-- Floating Interactive Controls (Music Toggle & Shower Petals) -->
-  <div class="fixed bottom-4 right-4 z-50 flex flex-col sm:flex-row gap-2.5">
-    <button
-      id="petal-burst-btn"
-      type="button"
-      title="Shower Rose Petals & Paw Prints"
-      class="flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-white/95 text-terracotta shadow-lg border border-terracotta/20 hover:bg-terracotta hover:text-white transition-all duration-300 text-sm font-medium active:scale-95"
-    >
-      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-        <path d="M12 10c-2.2 0-4.5 1.8-4.5 4.2 0 1.8 1.3 3.3 3 3.3.6 0 1-.2 1.5-.2s.9.2 1.5.2c1.7 0 3-1.5 3-3.3 0-2.4-2.3-4.2-4.5-4.2zm-5.8-.5c1.1 0 2-1.1 2-2.5S7.3 4.5 6.2 4.5s-2 1.1-2 2.5.9 2.5 2 2.5zm3.6-2c1.1 0 2-1.2 2-2.7S10.9 2 9.8 2s-2 1.3-2 2.8.9 2.7 2 2.7zm4.4 0c1.1 0 2-1.2 2-2.7S15.3 2 14.2 2s-2 1.3-2 2.8.9 2.7 2 2.7zm3.6 2c1.1 0 2-1.1 2-2.5s-.9-2.5-2-2.5-2 1.1-2 2.5.9 2.5 2 2.5z"/>
-      </svg>
-      <span>Shower Petals</span>
-    </button>
+  <!-- Floating Bottom Pill Bar -->
+  <div class="fixed bottom-4 inset-x-0 z-50 flex justify-center px-3 pointer-events-none">
+    <div class="pointer-events-auto inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 rounded-full bg-white/95 backdrop-blur-md shadow-xl border border-sandGold">
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=Okkalikar+Marriage+Hall,+Kannan+Kovil+Street,+Cumbum+625516"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Venue Location"
+        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-charcoal hover:bg-warmCream transition"
+      >
+        <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <span>Venue</span>
+      </a>
 
-    <button
-      id="music-toggle-btn"
-      type="button"
-      title="Toggle Wedding Song (Starts at 2:04)"
-      class="flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-deepOcean text-white shadow-lg hover:bg-deepOcean/90 transition-all duration-300 text-sm font-medium active:scale-95"
-    >
-      <span id="music-icon-off" class="flex items-center gap-1.5">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+      <button
+        id="petal-burst-btn"
+        type="button"
+        title="Shower Rose Petals & Paw Prints"
+        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-terracotta hover:bg-terracotta/10 transition active:scale-95"
+      >
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <path d="M12 10c-2.2 0-4.5 1.8-4.5 4.2 0 1.8 1.3 3.3 3 3.3.6 0 1-.2 1.5-.2s.9.2 1.5.2c1.7 0 3-1.5 3-3.3 0-2.4-2.3-4.2-4.5-4.2zm-5.8-.5c1.1 0 2-1.1 2-2.5S7.3 4.5 6.2 4.5s-2 1.1-2 2.5.9 2.5 2 2.5zm3.6-2c1.1 0 2-1.2 2-2.7S10.9 2 9.8 2s-2 1.3-2 2.8.9 2.7 2 2.7zm4.4 0c1.1 0 2-1.2 2-2.7S15.3 2 14.2 2s-2 1.3-2 2.8.9 2.7 2 2.7zm3.6 2c1.1 0 2-1.1 2-2.5s-.9-2.5-2-2.5-2 1.1-2 2.5.9 2.5 2 2.5z"/>
         </svg>
-        <span>Play Melody</span>
-      </span>
-      <span id="music-icon-on" class="hidden items-center gap-1.5">
-        <svg class="w-4 h-4 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
-        </svg>
-        <span>Melody On</span>
-      </span>
-    </button>
+        <span>Petals</span>
+      </button>
+
+      <button
+        id="music-toggle-btn"
+        type="button"
+        title="Toggle Wedding Song (Starts at 2:04)"
+        class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-deepOcean text-white text-xs font-semibold hover:bg-deepOcean/90 transition active:scale-95"
+      >
+        <span id="music-icon-off" class="flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+          </svg>
+          <span>Play Song</span>
+        </span>
+        <span id="music-icon-on" class="hidden items-center gap-1">
+          <svg class="w-3.5 h-3.5 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+          </svg>
+          <span>Sound On</span>
+        </span>
+      </button>
+    </div>
   </div>
 
   <!-- =====================================================================
        MAIN INVITATION CARD WRAPPER
   ====================================================================== -->
-  <main class="max-w-4xl mx-auto my-0 sm:my-8 bg-white sm:rounded-3xl shadow-2xl overflow-hidden border border-sandGold/60 relative">
+  <main class="max-w-4xl mx-auto my-0 sm:my-8 pb-20 sm:pb-0 bg-white sm:rounded-3xl shadow-2xl overflow-hidden border border-sandGold/60 relative">
 
     <!-- ===================================================================
          1. HERO & SUNLIT COASTAL ROAD TRIP ILLUSTRATION
@@ -270,7 +737,7 @@
       </div>
 
       <!-- =================================================================
-           3-COLUMN EVENT DETAILS BAR (MATCHING THE CARD LAYOUT)
+           3-COLUMN EVENT DETAILS BAR
       ================================================================== -->
       <div class="relative z-10 max-w-3xl mx-auto mt-6 mb-4 glass-card rounded-2xl p-4 sm:p-5 shadow-md">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-0 md:divide-x md:divide-charcoal/15 items-center text-center">
@@ -337,8 +804,7 @@
       </div>
 
       <!-- =================================================================
-           CUSTOM WHIMSICAL SVG ILLUSTRATION:
-           Cat Groom & Bride in Vintage Red Convertible along Coastal Road
+           CUSTOM WHIMSICAL SVG ILLUSTRATION
       ================================================================== -->
       <div class="relative z-10 max-w-3xl mx-auto mt-2 rounded-2xl overflow-hidden shadow-inner border border-white/60">
         <svg viewBox="0 0 800 420" class="w-full h-auto block" role="img" aria-label="Illustrated cat couple in tuxedo and floral veil driving a vintage red convertible car with Just Married license plate and trailing tin cans along a sunny coastal road">
@@ -591,7 +1057,7 @@
     </section>
 
     <!-- ===================================================================
-         2. LIVE COUNTDOWN & QUICK ACTION BUTTONS (MAPS + CALENDAR)
+         2. LIVE COUNTDOWN & QUICK ACTION BUTTONS
     ==================================================================== -->
     <section class="bg-warmCream px-4 sm:px-8 py-8 border-t border-sandGold/50">
       <div class="max-w-3xl mx-auto text-center">
@@ -686,14 +1152,152 @@
   </main>
 
   <!-- =====================================================================
-       JAVASCRIPT: Countdown, Confetti, ICS Calendar, Timestamped MP3 Audio
+       JAVASCRIPT: Reliable Stamp Press + Light-Burst Open + 2:04 Audio
   ====================================================================== -->
   <script>
     (function () {
       'use strict';
 
+      const START_SECONDS = 124; // 2:04
+      const weddingSong = document.getElementById('wedding-song');
+      const musicToggleBtn = document.getElementById('music-toggle-btn');
+      const musicIconOff = document.getElementById('music-icon-off');
+      const musicIconOn = document.getElementById('music-icon-on');
+
+      function setUiPlaying(playing) {
+        if (!musicIconOff || !musicIconOn) return;
+        if (playing) {
+          musicIconOff.classList.add('hidden');
+          musicIconOn.classList.remove('hidden');
+          musicIconOn.classList.add('flex');
+        } else {
+          musicIconOn.classList.add('hidden');
+          musicIconOn.classList.remove('flex');
+          musicIconOff.classList.remove('hidden');
+        }
+      }
+
+      function seekToTimestamp() {
+        if (!weddingSong) return;
+        const targetTime =
+          Number.isFinite(weddingSong.duration) && weddingSong.duration > 0
+            ? Math.min(START_SECONDS, Math.max(0, weddingSong.duration - 1))
+            : START_SECONDS;
+        try {
+          weddingSong.currentTime = targetTime;
+        } catch (_) {}
+      }
+
+      function playStampClickSound() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          if (ctx.state === 'suspended') {
+            ctx.resume();
+          }
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.exponentialRampToValueAtTime(62, now + 0.16);
+
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        } catch (_) {}
+      }
+
+      function startWeddingSong() {
+        if (!weddingSong) return;
+        weddingSong.muted = false;
+        weddingSong.volume = 1.0;
+        if (weddingSong.currentTime < START_SECONDS) {
+          seekToTimestamp();
+        }
+        const playPromise = weddingSong.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => {
+              setUiPlaying(true);
+            })
+            .catch((err) => {
+              console.warn('Audio play warning:', err);
+            });
+        } else {
+          setUiPlaying(!weddingSong.paused);
+        }
+      }
+
+      if (weddingSong) {
+        weddingSong.addEventListener('loadedmetadata', () => {
+          if (weddingSong.currentTime < START_SECONDS) {
+            seekToTimestamp();
+          }
+        });
+        weddingSong.addEventListener('play', () => setUiPlaying(true));
+        weddingSong.addEventListener('pause', () => setUiPlaying(false));
+      }
+
+      if (musicToggleBtn && weddingSong) {
+        musicToggleBtn.addEventListener('click', () => {
+          if (weddingSong.paused) {
+            startWeddingSong();
+          } else {
+            weddingSong.pause();
+          }
+        });
+      }
+
       /* -------------------------------------------------------------------
-         1. LIVE COUNTDOWN TIMER (Monday, Jan 18, 2027 at 10:30 AM IST)
+         STAMP PRESS HANDLER (DIRECT, GUARANTEED TRIGGER)
+      -------------------------------------------------------------------- */
+      const envelopeOverlay = document.getElementById('envelope-overlay');
+      const sjStampButton = document.getElementById('sj-stamp-button');
+      let openedOnce = false;
+
+      window.pressSJStamp = function pressSJStamp() {
+        if (openedOnce) return;
+        openedOnce = true;
+
+        playStampClickSound();
+        startWeddingSong();
+
+        if (envelopeOverlay) {
+          envelopeOverlay.classList.add('is-stamp-pressed');
+        }
+
+        setTimeout(() => {
+          if (envelopeOverlay) {
+            envelopeOverlay.classList.add('is-opening');
+          }
+          setTimeout(() => {
+            if (envelopeOverlay) {
+              envelopeOverlay.classList.add('is-hidden');
+            }
+            triggerShower(24);
+          }, 1050);
+        }, 260);
+      };
+
+      if (sjStampButton) {
+        sjStampButton.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          window.pressSJStamp();
+        });
+        sjStampButton.addEventListener('click', (e) => {
+          e.stopPropagation();
+          window.pressSJStamp();
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         LIVE COUNTDOWN TIMER (Monday, Jan 18, 2027 at 10:30 AM IST)
       -------------------------------------------------------------------- */
       const targetTimestamp = new Date('2027-01-18T10:30:00+05:30').getTime();
 
@@ -702,11 +1306,9 @@
         const hoursEl = document.getElementById('cd-hours');
         const minsEl = document.getElementById('cd-mins');
         const secsEl = document.getElementById('cd-secs');
-
         if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
 
         const diff = targetTimestamp - Date.now();
-
         if (diff <= 0) {
           daysEl.textContent = '00';
           hoursEl.textContent = '00';
@@ -726,15 +1328,11 @@
         secsEl.textContent = String(secs).padStart(2, '0');
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', updateCountdown);
-      } else {
-        updateCountdown();
-      }
+      updateCountdown();
       setInterval(updateCountdown, 1000);
 
       /* -------------------------------------------------------------------
-         2. ROSE PETAL & PAW PRINT SHOWER EFFECT
+         ROSE PETAL & PAW PRINT SHOWER EFFECT
       -------------------------------------------------------------------- */
       const confettiLayer = document.getElementById('confetti-layer');
       const petalBurstBtn = document.getElementById('petal-burst-btn');
@@ -778,10 +1376,8 @@
         petalBurstBtn.addEventListener('click', () => triggerShower(24));
       }
 
-      setTimeout(() => triggerShower(12), 600);
-
       /* -------------------------------------------------------------------
-         3. DOWNLOAD CALENDAR (.ICS) FILE
+         DOWNLOAD CALENDAR (.ICS) FILE
       -------------------------------------------------------------------- */
       const downloadIcsBtn = document.getElementById('download-ics-btn');
       if (downloadIcsBtn) {
@@ -815,7 +1411,7 @@
       }
 
       /* -------------------------------------------------------------------
-         4. COPY INVITATION DETAILS TO CLIPBOARD
+         COPY INVITATION DETAILS TO CLIPBOARD
       -------------------------------------------------------------------- */
       const copyInviteBtn = document.getElementById('copy-invite-btn');
       const copyBtnLabel = document.getElementById('copy-btn-label');
@@ -844,68 +1440,6 @@
             console.error('Copy failed', err);
           }
           document.body.removeChild(tempTextArea);
-        });
-      }
-
-      /* -------------------------------------------------------------------
-         5. TIMESTAMPED MP3 AUDIO (STARTS AT 2:04 = 124 SECONDS)
-      -------------------------------------------------------------------- */
-      const weddingSong = document.getElementById('wedding-song');
-      const musicToggleBtn = document.getElementById('music-toggle-btn');
-      const musicIconOff = document.getElementById('music-icon-off');
-      const musicIconOn = document.getElementById('music-icon-on');
-      const START_SECONDS = 124; // 2:04
-
-      function setUiPlaying(playing) {
-        if (!musicIconOff || !musicIconOn) return;
-        if (playing) {
-          musicIconOff.classList.add('hidden');
-          musicIconOn.classList.remove('hidden');
-          musicIconOn.classList.add('flex');
-        } else {
-          musicIconOn.classList.add('hidden');
-          musicIconOn.classList.remove('flex');
-          musicIconOff.classList.remove('hidden');
-        }
-      }
-
-      function seekToTimestamp() {
-        if (!weddingSong) return;
-        const maxSeek = Number.isFinite(weddingSong.duration) && weddingSong.duration > 0
-          ? Math.min(START_SECONDS, Math.max(0, weddingSong.duration - 1))
-          : START_SECONDS;
-        weddingSong.currentTime = maxSeek;
-      }
-
-      if (weddingSong) {
-        weddingSong.addEventListener('loadedmetadata', () => {
-          if (weddingSong.currentTime < START_SECONDS) {
-            seekToTimestamp();
-          }
-        });
-
-        weddingSong.addEventListener('pause', () => {
-          setUiPlaying(false);
-        });
-
-        weddingSong.addEventListener('play', () => {
-          setUiPlaying(true);
-        });
-      }
-
-      if (musicToggleBtn && weddingSong) {
-        musicToggleBtn.addEventListener('click', () => {
-          if (weddingSong.paused) {
-            if (weddingSong.currentTime < START_SECONDS) {
-              seekToTimestamp();
-            }
-            weddingSong.play().catch((err) => {
-              console.error('Audio playback failed:', err);
-              setUiPlaying(false);
-            });
-          } else {
-            weddingSong.pause();
-          }
         });
       }
     })();
