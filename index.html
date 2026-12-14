@@ -40,10 +40,21 @@
   </script>
 
   <style>
+    .wedding-photo {
+      filter: saturate(0.94) sepia(0.025);
+      transition: filter 240ms ease;
+    }
+
+    .wedding-photo-card:hover .wedding-photo {
+      filter: saturate(1);
+    }
+
     /* =====================================================================
        MUSLIM ROYAL EMERALD & GOLD ENVELOPE + GOLDEN LIGHT-BURST OPENING
     ====================================================================== */
     #envelope-overlay {
+      --env-width: min(86vw, 620px);
+      --env-height: min(58vh, 440px);
       position: fixed;
       inset: 0;
       z-index: 999;
@@ -51,11 +62,41 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: #160F0D;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(35, 83, 61, 0.45), transparent 58%),
+        radial-gradient(ellipse at center, #17261f, #0d1512 78%);
       overflow: hidden;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s ease;
+    }
+
+    #envelope-overlay::before,
+    #envelope-overlay::after {
+      content: "";
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: calc(var(--env-width) + 22px);
+      height: calc(var(--env-height) + 16px);
+      border: 1px solid rgba(224, 190, 122, 0.72);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    #envelope-overlay::before {
+      z-index: 1000;
+      background: linear-gradient(135deg, #f8efd9, #e6d5ad);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+      transform: translate(-50%, -50%) rotate(-3deg);
+    }
+
+    #envelope-overlay::after {
+      z-index: 1000;
+      width: calc(var(--env-width) + 10px);
+      height: calc(var(--env-height) + 8px);
+      background: linear-gradient(145deg, #fff8e9, #eadbb9);
+      transform: translate(-50%, -50%) rotate(2deg);
     }
 
     #envelope-overlay.is-hidden {
@@ -112,9 +153,10 @@
       position: fixed;
       top: 50%;
       left: 50%;
-      width: 100vmax;
-      height: 100vmax;
+      width: var(--env-width);
+      height: var(--env-height);
       transform: translate(-50%, -50%);
+      clip-path: inset(0 round 5px);
       z-index: 1009;
       pointer-events: none;
       opacity: 0.62;
@@ -127,7 +169,7 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 142vmax;
+      width: 142%;
       height: 1.5px;
       background: linear-gradient(90deg, transparent, rgba(247, 204, 174, 0.62), #F6D6B6, rgba(247, 204, 174, 0.62), transparent);
       box-shadow: 0 0 9px 2px rgba(236, 177, 139, 0.36);
@@ -149,19 +191,20 @@
     /* Left and right envelope folds */
     .env-wing {
       position: fixed;
-      top: 0;
-      bottom: 0;
-      width: 50vw;
+      top: 50%;
+      width: calc(var(--env-width) / 2);
+      height: var(--env-height);
       z-index: 1003;
-      background-color: #211411;
+      background-color: #173a2b;
       background-image:
-        radial-gradient(circle at 50% 50%, rgba(173, 112, 82, 0.12), transparent 66%),
-        repeating-linear-gradient(45deg, rgba(233, 190, 155, 0.045) 0px, rgba(233, 190, 155, 0.045) 1px, transparent 1px, transparent 9px),
-        repeating-linear-gradient(-45deg, rgba(233, 190, 155, 0.035) 0px, rgba(233, 190, 155, 0.035) 1px, transparent 1px, transparent 9px);
+        radial-gradient(circle at 50% 50%, rgba(178, 143, 75, 0.15), transparent 66%),
+        repeating-linear-gradient(45deg, rgba(233, 210, 162, 0.035) 0px, rgba(233, 210, 162, 0.035) 1px, transparent 1px, transparent 9px),
+        repeating-linear-gradient(-45deg, rgba(233, 210, 162, 0.025) 0px, rgba(233, 210, 162, 0.025) 1px, transparent 1px, transparent 9px);
       box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.76);
       transition: transform 1.05s cubic-bezier(0.65, 0, 0.35, 1) 0.12s;
       will-change: transform;
       pointer-events: none;
+      transform: translateY(-50%);
     }
 
     .env-wing svg {
@@ -169,60 +212,72 @@
     }
 
     .env-wing-left {
-      left: 0;
+      left: calc(50% - var(--env-width) / 2);
       transform-origin: left center;
       border-right: 1px solid rgba(237, 191, 157, 0.38);
     }
 
     .env-wing-right {
-      right: 0;
+      right: calc(50% - var(--env-width) / 2);
       transform-origin: right center;
       border-left: 1px solid rgba(237, 191, 157, 0.38);
     }
 
     #envelope-overlay.is-opening .env-wing-left {
-      transform: perspective(1400px) rotateY(-84deg) translateX(-18%);
+      transform: translateY(-50%) perspective(1400px) rotateY(-84deg) translateX(-18%);
     }
 
     #envelope-overlay.is-opening .env-wing-right {
-      transform: perspective(1400px) rotateY(84deg) translateX(18%);
+      transform: translateY(-50%) perspective(1400px) rotateY(84deg) translateX(18%);
     }
 
     .env-top-flap {
       position: fixed;
-      inset: 0 0 auto;
-      height: 52vh;
+      top: calc(50% - var(--env-height) / 2);
+      left: 50%;
+      width: var(--env-width);
+      height: min(30vh, 229px);
       z-index: 1007;
       pointer-events: none;
       clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform-origin: 50% 100%;
-      background-color: #241613;
+      transform: translateX(-50%);
+      transform-origin: 50% 0;
+      background-color: #1b4432;
       background-image:
-        radial-gradient(circle at 50% 85%, rgba(190, 125, 91, 0.17), transparent 68%),
-        repeating-linear-gradient(45deg, rgba(239, 197, 163, 0.055) 0px, rgba(239, 197, 163, 0.055) 1px, transparent 1px, transparent 9px),
-        repeating-linear-gradient(-45deg, rgba(239, 197, 163, 0.04) 0px, rgba(239, 197, 163, 0.04) 1px, transparent 1px, transparent 9px);
+        radial-gradient(circle at 50% 85%, rgba(190, 160, 94, 0.2), transparent 68%),
+        repeating-linear-gradient(45deg, rgba(239, 220, 174, 0.045) 0px, rgba(239, 220, 174, 0.045) 1px, transparent 1px, transparent 9px),
+        repeating-linear-gradient(-45deg, rgba(239, 220, 174, 0.03) 0px, rgba(239, 220, 174, 0.03) 1px, transparent 1px, transparent 9px);
       box-shadow: inset 0 -18px 34px rgba(0, 0, 0, 0.38);
       transition: transform 0.78s cubic-bezier(0.68, 0, 0.32, 1), opacity 0.55s ease 0.15s;
       will-change: transform, opacity;
     }
 
     #envelope-overlay.is-opening .env-top-flap {
-      transform: perspective(900px) rotateX(-78deg) translateY(-12%);
+      transform: translateX(-50%) perspective(900px) rotateX(-78deg) translateY(-12%);
       opacity: 0.18;
     }
 
     /* Invitation header on the envelope */
     .env-header {
       position: fixed;
-      top: 6%;
+      top: 30%;
       left: 50%;
       transform: translateX(-50%);
       z-index: 1008;
       text-align: center;
       width: 92%;
-      max-width: 460px;
+      max-width: 420px;
       pointer-events: none;
       transition: opacity 0.4s ease, transform 0.6s ease;
+    }
+
+    .env-header::after {
+      content: "";
+      display: block;
+      width: 52px;
+      height: 1px;
+      margin: 12px auto 0;
+      background: linear-gradient(90deg, transparent, #e6be6a, transparent);
     }
 
     #envelope-overlay.is-opening .env-header {
@@ -246,8 +301,8 @@
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 1010;
-      width: 64px;
-      height: 64px;
+      width: 68px;
+      height: 68px;
       padding: 0;
       border: none;
       border-radius: 9999px;
@@ -261,8 +316,8 @@
 
     @media (min-width: 640px) {
       #sj-stamp-button {
-        width: 78px;
-        height: 78px;
+        width: 74px;
+        height: 74px;
       }
     }
 
@@ -303,7 +358,7 @@
 
     .env-footer-hint {
       position: fixed;
-      bottom: 7%;
+      top: 72%;
       left: 50%;
       transform: translateX(-50%);
       z-index: 1005;
@@ -311,6 +366,20 @@
       width: 92%;
       pointer-events: none;
       transition: opacity 0.35s ease;
+    }
+
+    @media (max-height: 560px) {
+      #envelope-overlay {
+        --env-height: 72vh;
+      }
+
+      .env-header {
+        top: 22%;
+      }
+
+      .env-footer-hint {
+        top: 77%;
+      }
     }
 
     #envelope-overlay.is-opening .env-footer-hint {
@@ -407,7 +476,7 @@
   <!-- =====================================================================
        MUSLIM ROYAL EMERALD & GOLD ENVELOPE WITH GOLDEN LIGHT-BURST OPEN
   ====================================================================== -->
-  <div id="envelope-overlay" role="dialog" aria-label="Press SJ Wax Stamp to Open Wedding Invitation">
+  <div id="envelope-overlay" role="dialog" aria-label="Press S and J Wax Stamp to Open Wedding Invitation">
     <!-- Radiant Golden Light Behind & Bursting Through Seam -->
     <div class="golden-aura"></div>
     <div class="golden-rays"></div>
@@ -502,13 +571,10 @@
 
     <div class="env-top-flap" aria-hidden="true"></div>
 
-    <!-- Top Bismillah & Nikah Banner on Envelope -->
+    <!-- Nikah and Valima banner on envelope -->
     <div class="env-header">
-      <p class="font-arabic text-2xl sm:text-3xl text-[#F7DC9C] drop-shadow">
-        بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
-      </p>
       <p class="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-[#E6BE6A]/85 font-semibold mt-1">
-        Nikah &amp; Valima Invitation
+        Nikah &amp; Valima · 18 January 2027
       </p>
       <p class="font-script text-3xl sm:text-4xl text-[#FFF3D1] mt-1">
         Fareeth &amp; Fathima
@@ -519,51 +585,51 @@
     <button
       id="sj-stamp-button"
       type="button"
-      aria-label="Press SJ Wax Stamp to Open Invitation and Turn On Sound"
+      aria-label="Press S and J Wax Stamp to Open Invitation and Turn On Sound"
     >
       <svg viewBox="0 0 120 120" class="w-full h-full pointer-events-none">
         <defs>
           <radialGradient id="sjWaxGrad" cx="35%" cy="28%" r="72%">
-            <stop offset="0%" stop-color="#F4D6C1"/>
-            <stop offset="50%" stop-color="#DDAE96"/>
-            <stop offset="100%" stop-color="#A86459"/>
+            <stop offset="0%" stop-color="#F5E5B8"/>
+            <stop offset="50%" stop-color="#CBA45D"/>
+            <stop offset="100%" stop-color="#79562C"/>
           </radialGradient>
           <radialGradient id="sjRecessGrad" cx="60%" cy="65%" r="70%">
-            <stop offset="0%" stop-color="#D49A84"/>
-            <stop offset="100%" stop-color="#92554D"/>
+            <stop offset="0%" stop-color="#B58A45"/>
+            <stop offset="100%" stop-color="#62451F"/>
           </radialGradient>
         </defs>
 
         <!-- Melted Wax Outer Seal -->
-        <path d="M60,4 C74,3 86,10 97,18 C108,26 115,39 116,53 C117,67 113,81 104,93 C95,104 82,113 68,115 C54,117 39,114 27,106 C15,98 7,85 5,71 C3,57 7,42 16,30 C25,18 37,9 51,5 C54,4 57,4 60,4 Z" fill="url(#sjWaxGrad)" stroke="#F5D7C2" stroke-width="1.2"/>
+        <path d="M60,4 C74,3 86,10 97,18 C108,26 115,39 116,53 C117,67 113,81 104,93 C95,104 82,113 68,115 C54,117 39,114 27,106 C15,98 7,85 5,71 C3,57 7,42 16,30 C25,18 37,9 51,5 C54,4 57,4 60,4 Z" fill="url(#sjWaxGrad)" stroke="#F7E7BE" stroke-width="1.2"/>
 
         <!-- Embossed Ring -->
-        <circle cx="60" cy="60" r="45" fill="url(#sjRecessGrad)" stroke="#FFF0E2" stroke-width="1.8" opacity="0.98"/>
-        <circle cx="60" cy="60" r="39.5" fill="none" stroke="#81483F" stroke-width="1.4" opacity="0.72"/>
-        <circle cx="60" cy="60" r="34" fill="none" stroke="#F4D7C4" stroke-width="0.8" opacity="0.72"/>
+        <circle cx="60" cy="60" r="45" fill="url(#sjRecessGrad)" stroke="#FFF0D0" stroke-width="1.8" opacity="0.98"/>
+        <circle cx="60" cy="60" r="39.5" fill="none" stroke="#684A24" stroke-width="1.4" opacity="0.72"/>
+        <circle cx="60" cy="60" r="34" fill="none" stroke="#F4DFAE" stroke-width="0.8" opacity="0.72"/>
 
         <!-- Tiny Crescent Above SJ -->
         <path d="M63 22 A6.5 6.5 0 1 0 63 34 A5 5 0 1 1 63 22 Z" fill="#FFF2D1" opacity="0.9"/>
-        <path d="M60 37 L62 40 L60 43 L58 40 Z M60 77 L62 80 L60 83 L58 80 Z" fill="#F4D59A" opacity="0.78"/>
+        <path d="M60 37 L62 40 L60 43 L58 40 Z M60 77 L62 80 L60 83 L58 80 Z" fill="#F4DFAE" opacity="0.78"/>
 
-        <!-- Monogram "SJ" -->
+        <!-- Monogram "S&J" -->
         <text
           x="60"
           y="71"
           text-anchor="middle"
-          font-family="'Alex Brush', cursive"
-          font-weight="600"
-          font-size="46"
-          letter-spacing="0.5"
+          font-family="'Cinzel Decorative', serif"
+          font-weight="700"
+          font-size="31"
+          letter-spacing="0.1"
           fill="#FFF4D6"
-        >SJ</text>
+        >S&amp;J</text>
       </svg>
     </button>
 
     <!-- Bottom Prompt on Envelope -->
     <div class="env-footer-hint">
       <p class="text-xs uppercase tracking-[0.25em] text-[#F7DC9C] font-semibold">
-        Press <span class="text-white font-bold">SJ</span> Stamp To Open
+        Press <span class="text-white font-bold">S&amp;J</span> Stamp To Open
       </p>
       <p class="text-[10px] tracking-widest uppercase text-[#E6BE6A]/75 mt-1">
         Music starts at 2:04 on tap
@@ -571,7 +637,7 @@
     </div>
   </div>
 
-  <!-- Container for falling rose petals and paw confetti -->
+  <!-- Container for falling rose petals -->
   <div id="confetti-layer" aria-hidden="true"></div>
 
   <!-- Floating Bottom Pill Bar -->
@@ -594,10 +660,11 @@
       <button
         id="petal-burst-btn"
         type="button"
-        title="Shower Rose Petals & Paw Prints"
+        title="Shower Rose Petals"
         class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-terracotta hover:bg-terracotta/10 transition active:scale-95"
       >
-        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+        <span class="text-sm" aria-hidden="true">&#10084;</span>
+        <svg hidden class="hidden w-4 h-4 fill-current" aria-hidden="true" viewBox="0 0 24 24">
           <path d="M12 10c-2.2 0-4.5 1.8-4.5 4.2 0 1.8 1.3 3.3 3 3.3.6 0 1-.2 1.5-.2s.9.2 1.5.2c1.7 0 3-1.5 3-3.3 0-2.4-2.3-4.2-4.5-4.2zm-5.8-.5c1.1 0 2-1.1 2-2.5S7.3 4.5 6.2 4.5s-2 1.1-2 2.5.9 2.5 2 2.5zm3.6-2c1.1 0 2-1.2 2-2.7S10.9 2 9.8 2s-2 1.3-2 2.8.9 2.7 2 2.7zm4.4 0c1.1 0 2-1.2 2-2.7S15.3 2 14.2 2s-2 1.3-2 2.8.9 2.7 2 2.7zm3.6 2c1.1 0 2-1.1 2-2.5s-.9-2.5-2-2.5-2 1.1-2 2.5.9 2.5 2 2.5z"/>
         </svg>
         <span>Petals</span>
@@ -666,13 +733,14 @@
         </g>
       </svg>
 
-      <!-- Top Right Tilted Badge: "Same Road, Bigger Dreams" + Paw Print -->
+      <!-- Top Right Tilted Badge: "Same Road, Bigger Dreams" -->
       <div class="hidden sm:flex flex-col items-center absolute top-6 right-7 rotate-12 text-charcoal/80 select-none animate-float-slow">
         <span class="font-hand text-lg leading-tight font-bold">Same</span>
         <span class="font-hand text-lg leading-tight font-bold">Road,</span>
         <span class="font-hand text-lg leading-tight font-bold">Bigger</span>
         <span class="font-hand text-lg leading-tight font-bold">Dreams</span>
-        <svg class="w-5 h-5 mt-1 text-charcoal/75 fill-current" viewBox="0 0 24 24">
+        <span class="text-terracotta text-sm mt-1" aria-hidden="true">&#10084;</span>
+        <svg hidden class="hidden w-5 h-5 mt-1 text-charcoal/75 fill-current" aria-hidden="true" viewBox="0 0 24 24">
           <path d="M12 10c-2.2 0-4.5 1.8-4.5 4.2 0 1.8 1.3 3.3 3 3.3.6 0 1-.2 1.5-.2s.9.2 1.5.2c1.7 0 3-1.5 3-3.3 0-2.4-2.3-4.2-4.5-4.2zm-5.8-.5c1.1 0 2-1.1 2-2.5S7.3 4.5 6.2 4.5s-2 1.1-2 2.5.9 2.5 2 2.5zm3.6-2c1.1 0 2-1.2 2-2.7S10.9 2 9.8 2s-2 1.3-2 2.8.9 2.7 2 2.7zm4.4 0c1.1 0 2-1.2 2-2.7S15.3 2 14.2 2s-2 1.3-2 2.8.9 2.7 2 2.7zm3.6 2c1.1 0 2-1.1 2-2.5s-.9-2.5-2-2.5-2 1.1-2 2.5.9 2.5 2 2.5z"/>
         </svg>
       </div>
@@ -710,7 +778,8 @@
           <h2 class="font-script text-5xl sm:text-6xl text-charcoal drop-shadow-sm leading-none">
             Wedding
           </h2>
-          <svg class="w-6 h-6 text-charcoal/75 fill-current inline-block -mt-8 ml-1 rotate-12" viewBox="0 0 24 24">
+          <span class="text-terracotta text-sm inline-block -mt-8 ml-1 rotate-12" aria-hidden="true">&#10084;</span>
+          <svg hidden class="hidden w-6 h-6 text-charcoal/75 fill-current inline-block -mt-8 ml-1 rotate-12" aria-hidden="true" viewBox="0 0 24 24">
             <path d="M12 10c-2.2 0-4.5 1.8-4.5 4.2 0 1.8 1.3 3.3 3 3.3.6 0 1-.2 1.5-.2s.9.2 1.5.2c1.7 0 3-1.5 3-3.3 0-2.4-2.3-4.2-4.5-4.2zm-5.8-.5c1.1 0 2-1.1 2-2.5S7.3 4.5 6.2 4.5s-2 1.1-2 2.5.9 2.5 2 2.5zm3.6-2c1.1 0 2-1.2 2-2.7S10.9 2 9.8 2s-2 1.3-2 2.8.9 2.7 2 2.7zm4.4 0c1.1 0 2-1.2 2-2.7S15.3 2 14.2 2s-2 1.3-2 2.8.9 2.7 2 2.7zm3.6 2c1.1 0 2-1.1 2-2.5s-.9-2.5-2-2.5-2 1.1-2 2.5.9 2.5 2 2.5z"/>
           </svg>
           <p class="font-serif italic text-sm sm:text-base text-charcoal/75 -mt-1">of</p>
@@ -732,7 +801,7 @@
 
         <!-- Mobile-only subtle display of "Same Road, Bigger Dreams" -->
         <p class="sm:hidden font-hand text-base text-deepOcean font-bold pt-1">
-          &#128062; Same Road, Bigger Dreams &#128062;
+          <span class="text-terracotta" aria-hidden="true">&#10084;</span> Same Road, Bigger Dreams <span class="text-terracotta" aria-hidden="true">&#10084;</span>
         </p>
       </div>
 
@@ -782,9 +851,10 @@
               </svg>
             </div>
             <p class="text-xs font-bold uppercase text-charcoal tracking-wide leading-snug">
-              Food, Music<br/>And Lots Of<br/>Paw-sitive Vibes!
+              Food, Music<br/>And Celebration
             </p>
-            <svg class="w-4 h-4 text-charcoal/80 fill-current mt-1" viewBox="0 0 24 24">
+            <span class="text-terracotta text-sm mt-1" aria-hidden="true">&#10084;</span>
+            <svg hidden class="hidden w-4 h-4 text-charcoal/80 fill-current mt-1" aria-hidden="true" viewBox="0 0 24 24">
               <path d="M12 10c-2.2 0-4.5 1.8-4.5 4.2 0 1.8 1.3 3.3 3 3.3.6 0 1-.2 1.5-.2s.9.2 1.5.2c1.7 0 3-1.5 3-3.3 0-2.4-2.3-4.2-4.5-4.2zm-5.8-.5c1.1 0 2-1.1 2-2.5S7.3 4.5 6.2 4.5s-2 1.1-2 2.5.9 2.5 2 2.5zm3.6-2c1.1 0 2-1.2 2-2.7S10.9 2 9.8 2s-2 1.3-2 2.8.9 2.7 2 2.7zm4.4 0c1.1 0 2-1.2 2-2.7S15.3 2 14.2 2s-2 1.3-2 2.8.9 2.7 2 2.7zm3.6 2c1.1 0 2-1.1 2-2.5s-.9-2.5-2-2.5-2 1.1-2 2.5.9 2.5 2 2.5z"/>
             </svg>
           </div>
@@ -803,11 +873,9 @@
         </div>
       </div>
 
-      <!-- =================================================================
-           CUSTOM WHIMSICAL SVG ILLUSTRATION
-      ================================================================== -->
-      <div class="relative z-10 max-w-3xl mx-auto mt-2 rounded-2xl overflow-hidden shadow-inner border border-white/60">
-        <svg viewBox="0 0 800 420" class="w-full h-auto block" role="img" aria-label="Illustrated cat couple in tuxedo and floral veil driving a vintage red convertible car with Just Married license plate and trailing tin cans along a sunny coastal road">
+      <!-- Replaced by the carousel below; keep the old illustration hidden. -->
+      <div hidden class="hidden">
+        <svg hidden class="hidden" aria-hidden="true" focusable="false" viewBox="0 0 800 420">
           <defs>
             <linearGradient id="sceneSky" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#89C4F4"/>
@@ -1045,7 +1113,8 @@
 
       <!-- Bottom Card Motto inside Hero -->
       <div class="relative z-10 mt-5 flex flex-col items-center">
-        <svg class="w-5 h-5 text-charcoal/80 fill-current mb-1" viewBox="0 0 24 24">
+        <span class="text-terracotta text-sm mb-1" aria-hidden="true">&#10084;</span>
+        <svg hidden class="hidden w-5 h-5 text-charcoal/80 fill-current mb-1" aria-hidden="true" viewBox="0 0 24 24">
           <path d="M12 10c-2.2 0-4.5 1.8-4.5 4.2 0 1.8 1.3 3.3 3 3.3.6 0 1-.2 1.5-.2s.9.2 1.5.2c1.7 0 3-1.5 3-3.3 0-2.4-2.3-4.2-4.5-4.2zm-5.8-.5c1.1 0 2-1.1 2-2.5S7.3 4.5 6.2 4.5s-2 1.1-2 2.5.9 2.5 2 2.5zm3.6-2c1.1 0 2-1.2 2-2.7S10.9 2 9.8 2s-2 1.3-2 2.8.9 2.7 2 2.7zm4.4 0c1.1 0 2-1.2 2-2.7S15.3 2 14.2 2s-2 1.3-2 2.8.9 2.7 2 2.7zm3.6 2c1.1 0 2-1.1 2-2.5s-.9-2.5-2-2.5-2 1.1-2 2.5.9 2.5 2 2.5z"/>
         </svg>
         <p class="font-hand text-xl sm:text-2xl font-bold text-charcoal/90 flex items-center gap-3">
@@ -1154,6 +1223,60 @@
       </div>
     </section>
 
+    <section id="wedding-gallery" class="bg-white px-4 sm:px-8 py-8 border-t border-sandGold/50">
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-deepOcean mb-2">
+          A Few Moments Together
+        </p>
+        <p class="font-serif italic text-sm sm:text-base text-charcoal/70 mb-5">
+          A little glimpse of our story.
+        </p>
+
+        <div class="wedding-photo-card max-w-md mx-auto overflow-hidden rounded-2xl border border-sandGold/70 bg-warmCream shadow-lg">
+          <div class="relative">
+            <img
+              id="wedding-gallery-image"
+              src="assets/wedding-gallery-1.png"
+              alt="Fareeth and Fathima celebrating in a flower-filled wedding hall"
+              loading="lazy"
+              decoding="async"
+              class="wedding-photo block w-full aspect-[3/4] object-cover"
+            />
+            <button
+              id="wedding-gallery-previous"
+              type="button"
+              aria-label="Show previous photo"
+              aria-controls="wedding-gallery-image"
+              class="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/90 text-charcoal shadow-md transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+            >
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6"/>
+              </svg>
+            </button>
+            <button
+              id="wedding-gallery-next"
+              type="button"
+              aria-label="Show next photo"
+              aria-controls="wedding-gallery-image"
+              class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/90 text-charcoal shadow-md transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+            >
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/>
+              </svg>
+            </button>
+          </div>
+          <div class="px-4 py-4">
+            <p id="wedding-gallery-caption" class="font-serif text-lg text-charcoal" aria-live="polite">
+              A floral celebration
+            </p>
+            <p id="wedding-gallery-counter" class="mt-1 text-[10px] uppercase tracking-[0.2em] text-terracotta/80" aria-label="Photo 1 of 3">
+              1 / 3
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================================================================
          3. FOOTER
     ==================================================================== -->
@@ -1191,6 +1314,54 @@
       const musicToggleBtn = document.getElementById('music-toggle-btn');
       const musicIconOff = document.getElementById('music-icon-off');
       const musicIconOn = document.getElementById('music-icon-on');
+      const weddingGalleryImage = document.getElementById('wedding-gallery-image');
+      const weddingGalleryCaption = document.getElementById('wedding-gallery-caption');
+      const weddingGalleryCounter = document.getElementById('wedding-gallery-counter');
+      const weddingGalleryPrevious = document.getElementById('wedding-gallery-previous');
+      const weddingGalleryNext = document.getElementById('wedding-gallery-next');
+      const weddingGalleryPhotos = [
+        {
+          src: 'assets/wedding-gallery-1.png',
+          alt: 'Fareeth and Fathima celebrating in a flower-filled wedding hall',
+          caption: 'A floral celebration'
+        },
+        {
+          src: 'assets/wedding-gallery-2.png',
+          alt: 'Fareeth and Fathima together in a garden at sunset',
+          caption: 'A walk through the gardens'
+        },
+        {
+          src: 'assets/wedding-gallery-3.png',
+          alt: 'Fareeth and Fathima sharing a sunset by the sea',
+          caption: 'Together by the sea'
+        }
+      ];
+      let currentWeddingPhoto = 0;
+
+      function showWeddingPhoto(index) {
+        currentWeddingPhoto = (index + weddingGalleryPhotos.length) % weddingGalleryPhotos.length;
+        const photo = weddingGalleryPhotos[currentWeddingPhoto];
+        weddingGalleryImage.src = photo.src;
+        weddingGalleryImage.alt = photo.alt;
+        weddingGalleryCaption.textContent = photo.caption;
+        weddingGalleryCounter.textContent = `${currentWeddingPhoto + 1} / ${weddingGalleryPhotos.length}`;
+        weddingGalleryCounter.setAttribute(
+          'aria-label',
+          `Photo ${currentWeddingPhoto + 1} of ${weddingGalleryPhotos.length}`
+        );
+      }
+
+      if (
+        weddingGalleryImage &&
+        weddingGalleryCaption &&
+        weddingGalleryCounter &&
+        weddingGalleryPrevious &&
+        weddingGalleryNext
+      ) {
+        weddingGalleryPrevious.addEventListener('click', () => showWeddingPhoto(currentWeddingPhoto - 1));
+        weddingGalleryNext.addEventListener('click', () => showWeddingPhoto(currentWeddingPhoto + 1));
+        showWeddingPhoto(currentWeddingPhoto);
+      }
 
       function setUiPlaying(playing) {
         if (!musicIconOff || !musicIconOn) return;
@@ -1360,7 +1531,7 @@
       setInterval(updateCountdown, 1000);
 
       /* -------------------------------------------------------------------
-         ROSE PETAL & PAW PRINT SHOWER EFFECT
+         ROSE PETAL SHOWER EFFECT
       -------------------------------------------------------------------- */
       const confettiLayer = document.getElementById('confetti-layer');
       const petalBurstBtn = document.getElementById('petal-burst-btn');
@@ -1373,20 +1544,14 @@
         const startLeft = Math.random() * 100;
         const duration = 4 + Math.random() * 4;
         const size = 14 + Math.random() * 12;
-        const isPaw = Math.random() > 0.65;
-
         el.style.left = startLeft + 'vw';
         el.style.animationDuration = duration + 's';
         el.style.width = size + 'px';
         el.style.height = size + 'px';
 
-        if (isPaw) {
-          el.innerHTML = `<svg viewBox="0 0 24 24" fill="#C84B31" opacity="0.65"><path d="M12 10c-2.2 0-4.5 1.8-4.5 4.2 0 1.8 1.3 3.3 3 3.3.6 0 1-.2 1.5-.2s.9.2 1.5.2c1.7 0 3-1.5 3-3.3 0-2.4-2.3-4.2-4.5-4.2zm-5.8-.5c1.1 0 2-1.1 2-2.5S7.3 4.5 6.2 4.5s-2 1.1-2 2.5.9 2.5 2 2.5zm3.6-2c1.1 0 2-1.2 2-2.7S10.9 2 9.8 2s-2 1.3-2 2.8.9 2.7 2 2.7zm4.4 0c1.1 0 2-1.2 2-2.7S15.3 2 14.2 2s-2 1.3-2 2.8.9 2.7 2 2.7zm3.6 2c1.1 0 2-1.1 2-2.5s-.9-2.5-2-2.5-2 1.1-2 2.5.9 2.5 2 2.5z"/></svg>`;
-        } else {
-          const colors = ['#F48FB1', '#F8BBD0', '#E57373', '#FFCDD2', '#FFE0B2'];
-          const color = colors[Math.floor(Math.random() * colors.length)];
-          el.innerHTML = `<svg viewBox="0 0 24 24" fill="${color}" opacity="0.85"><path d="M12 2C8 6 6 10 6 14a6 6 0 0012 0c0-4-2-8-6-12z"/></svg>`;
-        }
+        const colors = ['#F48FB1', '#F8BBD0', '#E57373', '#FFCDD2', '#FFE0B2'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        el.innerHTML = `<svg viewBox="0 0 24 24" fill="${color}" opacity="0.85"><path d="M12 2C8 6 6 10 6 14a6 6 0 0012 0c0-4-2-8-6-12z"/></svg>`;
 
         confettiLayer.appendChild(el);
         setTimeout(() => {
