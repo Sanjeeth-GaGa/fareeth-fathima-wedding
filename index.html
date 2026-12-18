@@ -631,9 +631,6 @@
       <p class="text-xs uppercase tracking-[0.25em] text-[#F7DC9C] font-semibold">
         Press <span class="text-white font-bold">S&amp;J</span> Stamp To Open
       </p>
-      <p class="text-[10px] tracking-widest uppercase text-[#E6BE6A]/75 mt-1">
-        Music starts at 2:04 on tap
-      </p>
     </div>
   </div>
 
@@ -1126,34 +1123,6 @@
     </section>
 
     <!-- ===================================================================
-         2. VIDEO MESSAGE
-    ==================================================================== -->
-    <section class="bg-white px-4 sm:px-8 py-8 border-t border-sandGold/50">
-      <div class="max-w-3xl mx-auto text-center">
-        <p class="text-xs font-bold uppercase tracking-[0.22em] text-deepOcean mb-2">
-          A Little Moment Together
-        </p>
-        <p class="font-serif italic text-sm sm:text-base text-charcoal/70 mb-5">
-          Press play to share a special moment with us.
-        </p>
-        <div class="max-w-xs mx-auto overflow-hidden rounded-2xl border border-sandGold/60 bg-charcoal shadow-lg">
-          <video
-            id="invitation-video"
-            class="block w-full aspect-[9/16]"
-            controls
-            muted
-            playsinline
-            preload="metadata"
-            aria-label="A special video from Fareeth and Fathima"
-          >
-            <source src="video.mp4" type="video/mp4" />
-            Your browser does not support HTML video.
-          </video>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
          3. LIVE COUNTDOWN & QUICK ACTION BUTTONS
     ==================================================================== -->
     <section class="bg-warmCream px-4 sm:px-8 py-8 border-t border-sandGold/50">
@@ -1223,60 +1192,6 @@
       </div>
     </section>
 
-    <section id="wedding-gallery" class="bg-white px-4 sm:px-8 py-8 border-t border-sandGold/50">
-      <div class="max-w-3xl mx-auto text-center">
-        <p class="text-xs font-bold uppercase tracking-[0.22em] text-deepOcean mb-2">
-          A Few Moments Together
-        </p>
-        <p class="font-serif italic text-sm sm:text-base text-charcoal/70 mb-5">
-          A little glimpse of our story.
-        </p>
-
-        <div class="wedding-photo-card max-w-md mx-auto overflow-hidden rounded-2xl border border-sandGold/70 bg-warmCream shadow-lg">
-          <div class="relative">
-            <img
-              id="wedding-gallery-image"
-              src="assets/wedding-gallery-1.png"
-              alt="Fareeth and Fathima celebrating in a flower-filled wedding hall"
-              loading="lazy"
-              decoding="async"
-              class="wedding-photo block w-full aspect-[3/4] object-cover"
-            />
-            <button
-              id="wedding-gallery-previous"
-              type="button"
-              aria-label="Show previous photo"
-              aria-controls="wedding-gallery-image"
-              class="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/90 text-charcoal shadow-md transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
-            >
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6"/>
-              </svg>
-            </button>
-            <button
-              id="wedding-gallery-next"
-              type="button"
-              aria-label="Show next photo"
-              aria-controls="wedding-gallery-image"
-              class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/90 text-charcoal shadow-md transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
-            >
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/>
-              </svg>
-            </button>
-          </div>
-          <div class="px-4 py-4">
-            <p id="wedding-gallery-caption" class="font-serif text-lg text-charcoal" aria-live="polite">
-              A floral celebration
-            </p>
-            <p id="wedding-gallery-counter" class="mt-1 text-[10px] uppercase tracking-[0.2em] text-terracotta/80" aria-label="Photo 1 of 3">
-              1 / 3
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ===================================================================
          3. FOOTER
     ==================================================================== -->
@@ -1314,54 +1229,6 @@
       const musicToggleBtn = document.getElementById('music-toggle-btn');
       const musicIconOff = document.getElementById('music-icon-off');
       const musicIconOn = document.getElementById('music-icon-on');
-      const weddingGalleryImage = document.getElementById('wedding-gallery-image');
-      const weddingGalleryCaption = document.getElementById('wedding-gallery-caption');
-      const weddingGalleryCounter = document.getElementById('wedding-gallery-counter');
-      const weddingGalleryPrevious = document.getElementById('wedding-gallery-previous');
-      const weddingGalleryNext = document.getElementById('wedding-gallery-next');
-      const weddingGalleryPhotos = [
-        {
-          src: 'assets/wedding-gallery-1.png',
-          alt: 'Fareeth and Fathima celebrating in a flower-filled wedding hall',
-          caption: 'A floral celebration'
-        },
-        {
-          src: 'assets/wedding-gallery-2.png',
-          alt: 'Fareeth and Fathima together in a garden at sunset',
-          caption: 'A walk through the gardens'
-        },
-        {
-          src: 'assets/wedding-gallery-3.png',
-          alt: 'Fareeth and Fathima sharing a sunset by the sea',
-          caption: 'Together by the sea'
-        }
-      ];
-      let currentWeddingPhoto = 0;
-
-      function showWeddingPhoto(index) {
-        currentWeddingPhoto = (index + weddingGalleryPhotos.length) % weddingGalleryPhotos.length;
-        const photo = weddingGalleryPhotos[currentWeddingPhoto];
-        weddingGalleryImage.src = photo.src;
-        weddingGalleryImage.alt = photo.alt;
-        weddingGalleryCaption.textContent = photo.caption;
-        weddingGalleryCounter.textContent = `${currentWeddingPhoto + 1} / ${weddingGalleryPhotos.length}`;
-        weddingGalleryCounter.setAttribute(
-          'aria-label',
-          `Photo ${currentWeddingPhoto + 1} of ${weddingGalleryPhotos.length}`
-        );
-      }
-
-      if (
-        weddingGalleryImage &&
-        weddingGalleryCaption &&
-        weddingGalleryCounter &&
-        weddingGalleryPrevious &&
-        weddingGalleryNext
-      ) {
-        weddingGalleryPrevious.addEventListener('click', () => showWeddingPhoto(currentWeddingPhoto - 1));
-        weddingGalleryNext.addEventListener('click', () => showWeddingPhoto(currentWeddingPhoto + 1));
-        showWeddingPhoto(currentWeddingPhoto);
-      }
 
       function setUiPlaying(playing) {
         if (!musicIconOff || !musicIconOn) return;
